@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+    /* Paper off-white #F3F1EC */
+    --background: 0.962 0.008 85;
+    /* Near-black #111111 */
+    --foreground: 0.145 0 0;
+    --card: 0.962 0.008 85;
+    --card-foreground: 0.145 0 0;
+    --popover: 0.962 0.008 85;
+    --popover-foreground: 0.145 0 0;
+    --primary: 0.145 0 0;
+    --primary-foreground: 0.962 0.008 85;
+    --secondary: 0.92 0.006 85;
+    --secondary-foreground: 0.145 0 0;
+    --muted: 0.92 0.006 85;
+    /* Divider warm gray #BDB8AE */
+    --muted-foreground: 0.74 0.01 85;
+    --accent: 0.92 0.006 85;
+    --accent-foreground: 0.145 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    /* Divider color #BDB8AE */
+    --border: 0.74 0.01 85;
+    --input: 0.74 0.01 85;
+    --ring: 0.74 0.01 85;
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.962 0.008 85;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.145 0 0;
+    --sidebar-primary-foreground: 0.962 0.008 85;
+    --sidebar-accent: 0.92 0.006 85;
+    --sidebar-accent-foreground: 0.145 0 0;
+    --sidebar-border: 0.74 0.01 85;
+    --sidebar-ring: 0.74 0.01 85;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    background-color: #f3f1ec;
+    color: #111111;
+  }
+}
+
+/* Paper grain texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  background-repeat: repeat;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* Fade-in on scroll */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1.5s ease, transform 1.5s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hero photo fade — separate for hero */
+.hero-photo {
+  opacity: 0;
+  transition: opacity 2s ease 0.5s;
+}
+
+.hero-photo.visible {
+  opacity: 1;
+}
+
+/* Images all grayscale */
+img {
+  filter: grayscale(100%);
+}
